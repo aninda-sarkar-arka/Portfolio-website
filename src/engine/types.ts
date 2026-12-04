@@ -27,9 +27,10 @@ export interface Press {
   t: number
   moved: number
   lastX: number
+  lastY: number
   drag: boolean
   onTag: boolean
-  trail: { t: number; x: number }[]
+  trail: { t: number; x: number; y: number }[]
   ring: HTMLElement | null
 }
 
