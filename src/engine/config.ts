@@ -8,6 +8,6 @@ export const STACKED = '(max-width: 599px), (max-aspect-ratio: 11/10)'
 /** Below this many free pixels, a layer uses its compact drawing. */
 export const COMPACT = 600
 
-/** How far one dragged pixel turns things. No hard spin limit — the network spins freely. */
-export const TURN_PER_PX = 0.008
-export const SPIN_LIMIT = Math.PI * 10
+/** How far one dragged pixel turns things. */
+export const TURN_PER_PX = 0.006
+export const SPIN_LIMIT = 1.4

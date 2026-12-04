@@ -27,7 +27,7 @@ import { Overview } from './stages/overview'
 import { trainingStage } from './stages/training'
 import { ambient, dust, transit } from './stages/transit'
 import { visionStage } from './stages/vision'
-import { BLOOM, COMPACT, STACKED, TURN_PER_PX } from './config'
+import { BLOOM, COMPACT, SPIN_LIMIT, STACKED, TURN_PER_PX } from './config'
 import type { Hooks, Options, Pose, Press } from './types'
 
 export type { Hooks, Options }
@@ -98,8 +98,6 @@ export class World {
   private mouse = new THREE.Vector2()
   private spin = 0
   private spinVel = 0
-  private tilt = 0
-  private tiltVel = 0
   private touchMode: 'undecided' | 'scroll' | 'interact' = 'undecided'
   private down: Press | null = null
   private dim = 1
@@ -413,7 +411,6 @@ export class World {
       const last = d.trail[d.trail.length - 1]
       if (!cancelled && first && last.t > first.t && performance.now() - last.t < 80) {
         this.spinVel = ((last.x - first.x) / (last.t - first.t)) * 1000 * TURN_PER_PX
-        this.tiltVel = ((last.y - first.y) / (last.t - first.t)) * 1000 * TURN_PER_PX
       }
       if (cancelled || d.moved > 12 || d.onTag) return
       this.stimulate(e.clientX, e.clientY, chargeOf(d.t))
@@ -438,9 +435,7 @@ export class World {
         if (d.drag) {
           const now = performance.now()
           const dxDrag = e.clientX - d.lastX
-          const dyDrag = e.clientY - d.lastY
           this.turnBy(dxDrag * TURN_PER_PX)
-          if (wholeness(this.u) > 0.3) this.tiltBy(dyDrag * TURN_PER_PX)
           d.lastX = e.clientX
           d.lastY = e.clientY
           d.trail.push({ t: now, x: e.clientX, y: e.clientY })
@@ -548,15 +543,6 @@ export class World {
 
   private turnBy(rad: number) {
     this.spin += rad
-  }
-
-  private tiltBy(rad: number) {
-    // Soft resistance past ±0.6 rad so the camera never flips upside down
-    const over = Math.abs(this.tilt) - 0.6
-    if (over > 0 && Math.sign(rad) === Math.sign(this.tilt)) {
-      rad *= Math.max(0, 1 - over / 0.3) * 0.5
-    }
-    this.tilt += rad
   }
 
   private activeNet(): NeuralLayer | undefined {
@@ -882,20 +868,12 @@ export class World {
       0,
     ).multiplyScalar(scale * (1 - wholeness(this.u) * 0.75))
     pos.add(drift.applyQuaternion(this.camera.quaternion))
-    // Dragging turns and tilts the whole network when it is all in view
-    const whole = wholeness(this.u)
-    if (whole > 0.01) {
-      pos
-        .sub(target)
-        .applyAxisAngle(V(0, 1, 0), -this.spin * whole)
-        .add(target)
-      const tiltAmt = this.tilt * 0.6 * whole
-      if (Math.abs(tiltAmt) > 0.001) {
-        const fwd = target.clone().sub(pos).normalize()
-        const right = new THREE.Vector3().crossVectors(fwd, V(0, 1, 0)).normalize()
-        if (right.lengthSq() > 0.1) pos.sub(target).applyAxisAngle(right, tiltAmt).add(target)
-      }
-    }
+    // Dragging leans the whole network slightly when it is all in view
+    const turn = this.spin * 0.35 * wholeness(this.u)
+    pos
+      .sub(target)
+      .applyAxisAngle(V(0, 1, 0), -turn)
+      .add(target)
 
     const roll = arc * (i % 2 ? 1 : -1) * 0.16 * calm
     this.camera.position.copy(pos)
@@ -975,11 +953,12 @@ export class World {
     // Momentum after a drag, and a soft return from past the limit
     if (!this.down?.drag) {
       this.spin += this.spinVel * dt
-      this.spinVel *= Math.exp(-dt * 2)
-      this.tilt += this.tiltVel * dt
-      this.tiltVel *= Math.exp(-dt * 3)
-      this.tilt = Math.max(-0.6, Math.min(0.6, this.tilt))
-      if (wholeness(this.u) > 0.3) this.tilt = damp(this.tilt, 0, 0.5, dt)
+      this.spinVel *= Math.exp(-dt * 3)
+      const limit = clamp(this.spin, -SPIN_LIMIT, SPIN_LIMIT)
+      if (wholeness(this.u) > 0.5 && limit !== this.spin) {
+        this.spin = damp(this.spin, limit, 9, dt)
+        this.spinVel *= Math.exp(-dt * 12)
+      }
     }
 
     this.stages.forEach((stage, i) => {
