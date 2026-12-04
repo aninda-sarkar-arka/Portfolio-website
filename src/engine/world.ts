@@ -424,8 +424,11 @@ export class World {
         d.moved = Math.max(d.moved, Math.hypot(dx, e.clientY - d.y))
         // A little slack first, so a tap or a vertical scroll never turns anything
         if (!d.drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - d.y)) {
-          d.drag = true
-          d.lastX = e.clientX
+          // Touch drags only rotate when the gesture started on a tag (skill name or layer label)
+          if (e.pointerType !== 'touch' || d.onTag) {
+            d.drag = true
+            d.lastX = e.clientX
+          }
         }
         if (d.drag) {
           const now = performance.now()
@@ -481,6 +484,47 @@ export class World {
     this.on('blur', () => {
       this.down?.ring?.remove()
       this.down = null
+    })
+
+    // Canvas touch: accept swipes up to 65 degrees from vertical as page scrolls.
+    // The browser's native pan-y only accepts near-vertical swipes; this fills the gap.
+    let tsStart: { x: number; y: number } | null = null
+    let tsLast: { x: number; y: number } | null = null
+    let tsMode: 'undecided' | 'scroll' | 'interact' = 'undecided'
+    const onCanvasTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        tsMode = 'interact'
+        return
+      }
+      if (isUI(e.target)) {
+        tsMode = 'interact'
+        return
+      }
+      tsStart = tsLast = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+      tsMode = 'undecided'
+    }
+    const onCanvasTouchMove = (e: TouchEvent) => {
+      if (!tsStart || !tsLast || e.touches.length !== 1) return
+      const t = e.touches[0]
+      if (tsMode === 'undecided') {
+        const dx = t.clientX - tsStart.x
+        const dy = t.clientY - tsStart.y
+        if (Math.hypot(dx, dy) > 6) {
+          // atan2(|dx|, |dy|) is 0 when vertical, 90 when horizontal
+          tsMode = Math.atan2(Math.abs(dx), Math.abs(dy)) * (180 / Math.PI) < 65 ? 'scroll' : 'interact'
+        }
+      }
+      if (tsMode !== 'scroll') return
+      e.preventDefault()
+      window.scrollBy(0, -(t.clientY - tsLast.y))
+      tsLast = { x: t.clientX, y: t.clientY }
+      if (this.down) this.down.drag = false
+    }
+    this.canvas.addEventListener('touchstart', onCanvasTouchStart, { passive: true })
+    this.canvas.addEventListener('touchmove', onCanvasTouchMove, { passive: false })
+    this.cleanups.push(() => {
+      this.canvas.removeEventListener('touchstart', onCanvasTouchStart)
+      this.canvas.removeEventListener('touchmove', onCanvasTouchMove)
     })
   }
 
