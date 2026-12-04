@@ -1,0 +1,154 @@
+/* ── hero ───────────────────────────────────────────── */
+.hero {
+  max-width: 37.5rem;
+  text-shadow: 0 2px 24px var(--halo);
+}
+.news {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 32px;
+  padding: 0 0 0 4px;
+  font: 500 0.875rem/1.2 var(--body);
+  color: var(--soft);
+  text-align: left;
+}
+.news svg {
+  flex: none;
+  color: var(--action);
+}
+.news i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--action);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action) 22%, transparent);
+}
+h1 {
+  font: 650 clamp(3rem, min(6.4vw, 11vh), 6rem)/0.96 var(--display);
+  letter-spacing: -0.045em;
+  pointer-events: auto;
+  cursor: default;
+  width: fit-content;
+}
+h1 .word {
+  display: block;
+}
+h1 .word:last-of-type {
+  color: var(--name);
+}
+h1 .ch {
+  display: inline-block;
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  h1 .ch:hover {
+    color: var(--action);
+  }
+  h1 .word:last-of-type .ch:hover {
+    color: var(--bone);
+  }
+}
+/* Each letter shows as a grid of neurons, fires, then fills in */
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 6px;
+}
+h1.firing .ch {
+  -webkit-mask: radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + 0.5px)) 0 0 / 6px 6px;
+  mask: radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + 0.5px)) 0 0 / 6px 6px;
+  animation: wake 0.95s var(--ease) both;
+  animation-delay: calc(var(--i) * 60ms + 200ms);
+}
+@keyframes wake {
+  0% {
+    --r: 0.9px;
+    color: var(--mute);
+  }
+  40% {
+    --r: 1.7px;
+    color: var(--signal);
+  }
+  100% {
+    --r: 6px;
+    color: inherit;
+  }
+}
+.layer-loop h1 {
+  pointer-events: none;
+}
+.lede {
+  margin-top: 24px;
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  font: 500 0.9375rem/1 var(--body);
+  text-decoration: none;
+  text-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+  font-weight: 600;
+}
+.ghost {
+  background: var(--panel);
+}
+.meta {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.scroll-cue {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+.scroll-cue i {
+  width: 1px;
+  height: 34px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue i::after {
+  content: '';
+  position: absolute;
+  inset: -100% 0 auto 0;
+  height: 100%;
+  background: linear-gradient(transparent, var(--action));
+  animation: drip 1.8s ease-in infinite;
+}
+@keyframes drip {
+  to {
+    transform: translateY(200%);
+  }
+}
+.touch-hint {
+  display: none;
+}

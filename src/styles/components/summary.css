@@ -1,0 +1,122 @@
+/* ── the one-page summary ───────────────────────────── */
+.summary-open {
+  overflow: hidden;
+}
+.summary {
+  width: min(820px, calc(100% - 32px));
+  max-height: min(900px, calc(100% - 32px));
+  margin: auto;
+  background: var(--solid);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.summary[open] {
+  animation: rise 0.4s var(--ease);
+}
+.summary::backdrop {
+  background: var(--halo);
+}
+.sheet {
+  padding: 32px 40px 40px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.sheet > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sheet h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.sheet > header p {
+  margin-top: 8px;
+  max-width: 52ch;
+  color: var(--soft);
+}
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.sheet > .actions {
+  margin-top: 20px;
+  margin-bottom: 28px;
+}
+.sheet > .actions > * {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+}
+.block {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.block:last-child {
+  padding-bottom: 0;
+}
+.block > h3 {
+  font-size: 1rem;
+  color: var(--mute);
+}
+.block article + article {
+  margin-top: 20px;
+}
+.block h4 {
+  font: 600 1.0625rem/1.35 var(--display);
+  letter-spacing: -0.01em;
+}
+.block p {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.block .stack {
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+.block .link {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 12px;
+}
+.numbers div {
+  display: flex;
+  flex-direction: column;
+}
+.numbers dd {
+  font: 500 1.125rem/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.numbers dt {
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+.block .result {
+  margin-top: 10px;
+  color: var(--bone);
+  font-weight: 600;
+}
+.tool.brief {
+  border: 1px solid var(--line);
+  padding: 0 12px;
+}

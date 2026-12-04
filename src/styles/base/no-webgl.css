@@ -1,0 +1,51 @@
+/* ── no WebGL ───────────────────────────────────────── */
+.no-gl .world,
+.no-gl .labels,
+.no-gl .hint,
+.no-gl .tool:not(.brief) {
+  display: none;
+}
+.no-gl .controls {
+  margin-left: auto;
+}
+.no-gl .layer {
+  height: auto;
+}
+.no-gl .card {
+  max-height: none;
+  overflow: visible;
+}
+.no-gl .layer-loop,
+.no-gl .hero .ghost,
+.no-gl .scroll-cue,
+.no-gl .touch-hint,
+.no-gl .meter,
+.no-gl .fired,
+.no-gl .contact .primary {
+  display: none;
+}
+.no-gl .stage {
+  position: static;
+  height: auto;
+}
+/* the bottom row belongs to the 3D view; without it the roles go back under the name */
+.no-gl .facts {
+  display: none !important;
+}
+.no-gl .hero .meta {
+  display: block;
+}
+.no-gl .deck > div {
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none !important;
+  margin-bottom: 24px;
+}
+.no-gl .skill-list {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  margin-top: 14px;
+}

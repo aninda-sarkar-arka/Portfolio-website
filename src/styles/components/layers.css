@@ -1,0 +1,55 @@
+/* ── layers ─────────────────────────────────────────── */
+.layer {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+.layer-input {
+  height: 160vh;
+}
+.layer-origin {
+  height: 170vh;
+}
+.layer-research {
+  height: 440vh;
+}
+.layer-latent {
+  height: 200vh;
+}
+.layer-builds {
+  height: 460vh;
+}
+.layer-path {
+  height: 400vh;
+}
+.layer-skills {
+  height: 180vh;
+}
+.layer-contact {
+  height: 170vh;
+}
+.layer-loop {
+  height: 100vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 92px var(--gutter) 40px;
+}
+.fader {
+  width: 100%;
+  display: flex;
+}
+/* Opacity sits on the card itself, so its blur survives while it fades */
+.fader > * {
+  opacity: var(--vis, 1);
+}
+.side-right .fader {
+  justify-content: flex-end;
+}

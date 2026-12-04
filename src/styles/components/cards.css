@@ -1,0 +1,164 @@
+/* ── cards ──────────────────────────────────────────── */
+.card {
+  position: relative;
+  width: min(28.25rem, 100%);
+  padding: 32px 32px 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 var(--shine),
+    var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-user-select: text;
+  user-select: text;
+  /* Cards settle into place as they appear */
+  translate: 0 calc((1 - var(--vis, 1)) * 14px);
+}
+.card > p,
+.deck p {
+  color: var(--soft);
+  font-size: 1rem;
+  margin-top: 12px;
+}
+.card > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+  font: 600 0.8125rem/1.3 var(--body);
+  color: var(--mute);
+}
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+h2 {
+  font: 600 clamp(1.625rem, 2.6vw, 2.25rem)/1.1 var(--display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  margin-top: 14px;
+}
+h3 {
+  font: 600 1.1875rem/1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.deck {
+  display: grid;
+  margin-top: 16px;
+}
+/* Earlier items leave upwards and later ones wait below, matching the scroll */
+.deck > div {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-14px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s var(--ease),
+    visibility 0.35s;
+}
+.deck > div.on ~ div {
+  transform: translateY(14px);
+}
+.deck > div.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.deck h2 {
+  margin-top: 6px;
+}
+.deck .kind {
+  margin-top: 4px;
+  font: 500 0.875rem/1.4 var(--body);
+  color: var(--mute);
+}
+.deck .when {
+  margin-top: 0;
+  font: 500 0.875rem/1.2 var(--body);
+  color: var(--bone);
+}
+
+/* One continuous line: it fills as you scroll, with no steps to count */
+.meter {
+  margin-top: 18px;
+}
+.meter span {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--soft);
+  transform-origin: left;
+  transform: scaleX(var(--sub, 0));
+}
+.meter p {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.meter b {
+  display: inline-block;
+  vertical-align: -1px;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+.meter b svg {
+  display: block;
+}
+@keyframes nudge {
+  50% {
+    translate: 0 3px;
+  }
+}
+
+.deck .role,
+.summary .role,
+.summary .why {
+  color: var(--bone);
+}
+.role b,
+.why b {
+  margin-right: 4px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.chips li {
+  font: 500 0.8125rem/1.5 var(--body);
+  color: var(--mute);
+}
+.chips li:not(:last-child)::after {
+  content: ',';
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--action);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--action) 40%, transparent);
+  padding-bottom: 2px;
+}

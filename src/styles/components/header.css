@@ -1,0 +1,125 @@
+/* ── header ─────────────────────────────────────────── */
+.top {
+  position: fixed;
+  z-index: 5;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(100% - var(--gutter) * 2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 31px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 var(--shine),
+    0 10px 34px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+.mark {
+  font: 700 1.3125rem/1 var(--display);
+  letter-spacing: -0.03em;
+  padding: 6px 0;
+}
+.mark span {
+  color: var(--name);
+}
+.menu {
+  display: flex;
+  gap: 2px;
+  margin-inline: auto;
+  position: relative;
+}
+.menu button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 500 0.875rem/1 var(--body);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.menu button.on {
+  color: var(--bone);
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 500 0.8125rem/1 var(--body);
+}
+.tool[aria-pressed='true'] {
+  background: var(--tile);
+  color: var(--action);
+}
+
+/* A switch with a moon and a sun; the knob slides under the current one */
+.mode {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 30px;
+  place-items: center;
+  height: 36px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+}
+.mode svg {
+  position: relative;
+  color: var(--mute);
+  transition: color 0.3s;
+}
+.mode .moon {
+  color: var(--bone);
+}
+.mode[aria-checked='true'] .moon {
+  color: var(--mute);
+}
+.mode[aria-checked='true'] .sun {
+  color: var(--on-signal);
+}
+.mode i {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    translate 0.35s var(--ease),
+    background-color 0.35s;
+}
+.mode[aria-checked='true'] i {
+  translate: 30px 0;
+  background: var(--signal);
+}
+
+.hint {
+  position: fixed;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: 18px;
+  pointer-events: none;
+  font: 400 0.8125rem/1.4 var(--body);
+  color: var(--mute);
+  transition: opacity 0.4s;
+}
+.hint.gone {
+  opacity: 0;
+}

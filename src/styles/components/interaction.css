@@ -1,0 +1,89 @@
+/* ── press, hover and hit areas ─────────────────────── */
+:is(
+  .primary,
+  .ghost,
+  .news,
+  .filters button,
+  .menu button,
+  .tool,
+  .mode,
+  .email button,
+  .steps button,
+  .mark,
+  .restart,
+  .link,
+  .tag-column
+) {
+  transition:
+    scale 0.3s var(--ease),
+    filter 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+/* Answers on the way down, then eases back on release */
+:is(
+  .primary,
+  .ghost,
+  .news,
+  .filters button,
+  .menu button,
+  .tool,
+  .mode,
+  .email button,
+  .steps button,
+  .mark,
+  .restart,
+  .link,
+  .tag-column
+):active {
+  scale: 0.96;
+  filter: brightness(1.15);
+  transition-duration: 0.06s, 0s, 0s, 0s, 0s;
+}
+.tag-skill {
+  transition:
+    scale 0.3s var(--ease),
+    color 0.2s;
+}
+.tag-skill:active {
+  scale: 0.94;
+  transition-duration: 0.06s, 0s;
+}
+/* Hover only where there is a real pointer, so it never sticks after a tap */
+@media (hover: hover) {
+  .primary:hover {
+    filter: brightness(1.08);
+  }
+  :is(.ghost, .news):hover {
+    border-color: var(--action);
+  }
+  .link:hover {
+    border-color: var(--action);
+  }
+  :is(.restart, .menu button):hover {
+    color: var(--bone);
+  }
+  .tool:hover,
+  .filters button:not([aria-pressed='true']):hover {
+    background: var(--tile);
+  }
+  :is(.tag-skill, .tag-column):hover {
+    color: var(--action);
+  }
+}
+/* Small controls look the same but are easier to hit */
+:is(.filters button, .menu button, .tool, .mode, .email button, .restart, .steps button) {
+  position: relative;
+}
+:is(.filters button, .menu button, .tool, .mode, .email button, .restart, .steps button)::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.mode::after {
+  inset: -4px -2px;
+}
+.steps button::after {
+  inset: -7px 0;
+}

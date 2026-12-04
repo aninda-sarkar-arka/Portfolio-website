@@ -1,0 +1,115 @@
+/* Narrower laptops: keep the whole menu, drop the word on the tour button */
+@media (max-width: 1060px) {
+  .top {
+    padding-left: 23px;
+    gap: 6px;
+  }
+  .menu button {
+    padding: 0 9px;
+    font-size: 0.8125rem;
+  }
+  .tour span {
+    display: none;
+  }
+}
+
+/* ── windows wider than tall: words beside the picture ─ */
+/* The picture fits itself into whatever the words leave free, so a half-width window never overlaps. */
+@media (min-width: 600px) and (min-aspect-ratio: 111/100) {
+  .card {
+    width: clamp(18.75rem, 42vw, 28.25rem);
+    max-height: calc(100svh - 108px);
+    overflow-y: auto;
+  }
+  .contact {
+    width: clamp(18.75rem, 44vw, 31.25rem);
+  }
+  .hero {
+    max-width: min(37.5rem, 46vw);
+  }
+  h1 {
+    font-size: clamp(2.75rem, min(7vw, 12.5vh), 6.5rem);
+  }
+}
+@media (min-width: 600px) and (max-width: 1060px) and (min-aspect-ratio: 111/100) {
+  .menu {
+    min-width: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .menu button {
+    flex: none;
+  }
+  .card {
+    padding: 20px 20px 18px;
+  }
+  .contact h2 {
+    font-size: 2.25rem;
+  }
+}
+/* Room across the bottom of the first screen: the work at a glance */
+.facts {
+  display: none;
+}
+@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 111/100) {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 18px;
+    border-top: 1px solid var(--line);
+    opacity: var(--vis, 1);
+  }
+  .facts button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px 0 0;
+    text-align: left;
+    pointer-events: auto;
+  }
+  .facts button + button {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+  .facts span {
+    font: 500 0.8125rem/1.3 var(--body);
+    color: var(--mute);
+  }
+  .facts strong {
+    font: 500 0.9375rem/1.4 var(--body);
+    color: var(--bone);
+    text-wrap: balance;
+    transition: color 0.2s;
+  }
+  .facts button:hover strong {
+    color: var(--action);
+  }
+  .layer-loop .facts button {
+    pointer-events: none;
+  }
+  .layer-input .facts {
+    animation: rise 0.8s var(--ease) 0.35s backwards;
+  }
+  .layer-input .stage,
+  .layer-loop .stage {
+    padding-bottom: 96px;
+  }
+  .hero .meta {
+    display: none;
+  }
+  .hint {
+    bottom: 98px;
+  }
+}
+@media (max-width: 1099px) and (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 111/100) {
+  .hint {
+    display: none;
+  }
+  .facts strong {
+    font-size: 0.875rem;
+  }
+}

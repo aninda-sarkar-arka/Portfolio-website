@@ -1,0 +1,30 @@
+/* ── clustering ─────────────────────────────────────── */
+.slider {
+  display: block;
+  margin-top: 20px;
+}
+.slider span {
+  display: flex;
+  justify-content: space-between;
+  font: 500 0.875rem/1 var(--body);
+}
+.slider b {
+  font: 500 0.875rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  width: 100%;
+  margin: 10px 0 4px;
+  accent-color: var(--signal);
+  height: 24px;
+}
+.slider small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.008em;
+  color: var(--mute);
+}
+.card > .now {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}

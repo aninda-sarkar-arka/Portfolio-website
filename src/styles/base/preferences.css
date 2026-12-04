@@ -1,0 +1,55 @@
+/* ── visitor preferences ────────────────────────────── */
+/* Less motion still gets feedback: fades and colour changes, no travel */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+  .card {
+    translate: none !important;
+  }
+  .deck > div {
+    transform: none !important;
+  }
+  .mode i {
+    transition: background-color 0.3s;
+  }
+  h1.firing .ch {
+    -webkit-mask: none;
+    mask: none;
+  }
+  :is(button, a):active {
+    scale: none !important;
+  }
+  .ripple {
+    animation: vanish 0.4s ease-out forwards !important;
+  }
+  .charge {
+    animation: appear 0.18s ease-in !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-mode='day'] {
+    --panel: var(--solid);
+  }
+  .card,
+  .top,
+  .menu {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --panel: #0b0e15;
+    --mute: #c3ccdb;
+    --line: rgba(200, 216, 242, 0.5);
+  }
+  :root[data-mode='day'] {
+    --panel: #fff;
+    --mute: #2f394b;
+    --line: rgba(20, 32, 56, 0.55);
+  }
+}
