@@ -96,7 +96,7 @@ export class World {
   private height = 1
   private dpr = 1
   private mouse = new THREE.Vector2()
-  private spin = -0.67
+  private spin = 0
   private spinVel = 0
   private touchMode: 'undecided' | 'scroll' | 'interact' = 'undecided'
   private down: Press | null = null
@@ -752,7 +752,7 @@ export class World {
     const key = [frame.wx, frame.wy, frame.ox, frame.oy, portrait ? 1 : 0].map((v) => v.toFixed(4)).join()
     if (this.overviewPose && this.overviewKey === key) return this.overviewPose
     this.overviewKey = key
-    const yaw = portrait ? 0.74 : 0.86
+    const yaw = portrait ? 0.74 : 1.09
     const dir = V(Math.sin(yaw), 0.2, Math.cos(yaw)).normalize()
     const forward = dir.clone().negate()
     const right = forward
