@@ -6,13 +6,13 @@ const STORAGE_KEY = 'arka-mode'
 
 const savedMode = (): Mode => {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'day' ? 'day' : 'night'
+    return localStorage.getItem(STORAGE_KEY) === 'night' ? 'night' : 'day'
   } catch {
-    return 'night'
+    return 'day'
   }
 }
 
-/** Night or day. Opens in night mode and remembers the visitor's choice. */
+/** Day or night. Opens in day mode and remembers the visitor's choice. */
 export function useMode() {
   const [mode, setMode] = useState<Mode>(savedMode)
 
