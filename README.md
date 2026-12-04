@@ -21,13 +21,13 @@ Built with React, TypeScript, Three.js and Vite. Ships as a single self-containe
 
 ## Tech stack
 
-| Layer | Technology |
-| ----- | ---------- |
-| UI | React 19, TypeScript |
-| 3D | Three.js with custom WebGL shaders and UnrealBloom post-processing |
-| Build | Vite 8, vite-plugin-singlefile (output: one HTML file) |
-| Icons | Phosphor Icons |
-| Fonts | Sora, Instrument Sans, IBM Plex Mono (self-hosted, SIL OFL 1.1) |
+| Layer | Technology                                                         |
+| ----- | ------------------------------------------------------------------ |
+| UI    | React 19, TypeScript                                               |
+| 3D    | Three.js with custom WebGL shaders and UnrealBloom post-processing |
+| Build | Vite 8, vite-plugin-singlefile (output: one HTML file)             |
+| Icons | Phosphor Icons                                                     |
+| Fonts | Sora, Instrument Sans, IBM Plex Mono (self-hosted, SIL OFL 1.1)    |
 
 ---
 
@@ -48,13 +48,13 @@ Open the address printed in the terminal (usually `http://localhost:5173`).
 
 ## Commands
 
-| Command | What it does |
-| ------- | ------------ |
-| `npm run dev` | Live preview with hot reload |
-| `npm run build` | Type-check and produce `dist/index.html` |
-| `npm run preview` | Preview the production build locally |
-| `npm run check` | Types, lint and formatting in one pass |
-| `npm run format` | Auto-format all source files |
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Live preview with hot reload             |
+| `npm run build`   | Type-check and produce `dist/index.html` |
+| `npm run preview` | Preview the production build locally     |
+| `npm run check`   | Types, lint and formatting in one pass   |
+| `npm run format`  | Auto-format all source files             |
 
 ---
 
@@ -62,18 +62,18 @@ Open the address printed in the terminal (usually `http://localhost:5173`).
 
 All content lives in `src/content/`. No other files need to change for most edits.
 
-| What to change | File |
-| -------------- | ---- |
-| Name, email, links, CV button | `src/content/profile.ts` |
-| Projects | `src/content/projects.ts` |
-| Experience timeline | `src/content/experience.ts` |
-| Skills | `src/content/skills.ts` |
-| Research numbers and step text | `src/content/research.ts` |
-| Navigation and facts row | `src/content/navigation.ts` |
-| Section paragraphs | `src/sections/` |
-| Hero (first screen) | `src/components/hero/` |
-| Colours, fonts, spacing | `src/styles/` and `src/engine/core/theme.ts` |
-| 3D drawings | `src/engine/stages/` |
+| What to change                 | File                                         |
+| ------------------------------ | -------------------------------------------- |
+| Name, email, links, CV button  | `src/content/profile.ts`                     |
+| Projects                       | `src/content/projects.ts`                    |
+| Experience timeline            | `src/content/experience.ts`                  |
+| Skills                         | `src/content/skills.ts`                      |
+| Research numbers and step text | `src/content/research.ts`                    |
+| Navigation and facts row       | `src/content/navigation.ts`                  |
+| Section paragraphs             | `src/sections/`                              |
+| Hero (first screen)            | `src/components/hero/`                       |
+| Colours, fonts, spacing        | `src/styles/` and `src/engine/core/theme.ts` |
+| 3D drawings                    | `src/engine/stages/`                         |
 
 **CV button:** set `profile.cv` in `src/content/profile.ts` to any URL and the button appears automatically.
 

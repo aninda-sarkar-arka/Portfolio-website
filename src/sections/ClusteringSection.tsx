@@ -20,7 +20,10 @@ export function ClusteringSection({ value, onChange }: ClusteringProps) {
       <article className="card">
         <Eyebrow>Research · unsupervised learning</Eyebrow>
         <h2>Finding patterns in music without labels</h2>
-        <p>Can a model group songs without being told the genres? I compared four variational autoencoders. Beta-VAE clustered the genres best.</p>
+        <p>
+          Can a model group songs without being told the genres? I compared four variational autoencoders. Beta-VAE
+          clustered the genres best.
+        </p>
         <label className="slider" htmlFor="cluster">
           <span>
             Explore the latent space <b>{percent}%</b>

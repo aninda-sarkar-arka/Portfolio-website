@@ -29,7 +29,7 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase', 'Vercel'],
     link: 'https://primepursuit.com.au',
     linkLabel: 'Visit site',
-    why: 'Our engineering team is two people. We took the agency\'s site from prototype to live in about a month, using Claude Code, and I kept maintaining it after launch.',
+    why: "Our engineering team is two people. We took the agency's site from prototype to live in about a month, using Claude Code, and I kept maintaining it after launch.",
   },
   {
     name: 'Marketing dashboard',

@@ -9,9 +9,9 @@ export function AboutSection() {
         <Eyebrow>About me</Eyebrow>
         <h2>Building at the intersection of software and AI</h2>
         <p>
-          I'm a Computer Science graduate from BRAC University, with a strong interest in building software products
-          and exploring how AI can solve practical problems. My work spans full-stack development, applied machine
-          learning, and computer vision.
+          I'm a Computer Science graduate from BRAC University, with a strong interest in building software products and
+          exploring how AI can solve practical problems. My work spans full-stack development, applied machine learning,
+          and computer vision.
         </p>
         <p>
           I enjoy being involved in the entire product journey: understanding a problem, shaping an idea, building a
