@@ -96,7 +96,7 @@ export class World {
   private height = 1
   private dpr = 1
   private mouse = new THREE.Vector2()
-  private spin = 0
+  private spin = -0.67
   private spinVel = 0
   private touchMode: 'undecided' | 'scroll' | 'interact' = 'undecided'
   private down: Press | null = null
