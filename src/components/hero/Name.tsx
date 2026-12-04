@@ -28,7 +28,7 @@ export function Name({ live }: { live: boolean }) {
       if (!visible) return
       setRun((r) => r + 1)
       setFiring(true)
-    }, 10000)
+    }, 5000)
     return () => {
       clearInterval(id)
       observer.disconnect()
