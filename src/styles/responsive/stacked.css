@@ -5,7 +5,8 @@
   }
   .stage {
     align-items: flex-end;
-    padding: 104px var(--gutter) 12px;
+    height: 100dvh;
+    padding: 104px var(--gutter) 0;
   }
   .side-right .fader,
   .side-left .fader {
