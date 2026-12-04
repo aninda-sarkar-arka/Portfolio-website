@@ -6,14 +6,32 @@ Built with React, TypeScript, Three.js and Vite. Ships as a single self-containe
 
 <table>
   <tr>
-    <td><img src="screenshots/1-home.jpg" alt="Home — neural network overview" /></td>
-    <td><img src="screenshots/2-about.jpg" alt="About — single neuron diagram" /></td>
-    <td><img src="screenshots/3-research.jpg" alt="Research — EdgeNetV4 feature planes" /></td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20232935.png" alt="Home" /><br />
+      <sub><b>Home</b> — the full neural network. All eight sections are visible as layers connected by signal paths. Click anywhere to fire a neuron.</sub>
+    </td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20233009.png" alt="About" /><br />
+      <sub><b>About</b> — a single neuron diagram showing the three input disciplines: Full-stack, Applied ML, and Vision.</sub>
+    </td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20233103.png" alt="Research" /><br />
+      <sub><b>Research</b> — EdgeNetV4's shared backbone branches into three prediction heads: defect detection, type classification, and depth.</sub>
+    </td>
   </tr>
   <tr>
-    <td><img src="screenshots/4-projects.jpg" alt="Projects — EasyApply wireframe" /></td>
-    <td><img src="screenshots/5-skills.jpg" alt="Skills — 3D sphere" /></td>
-    <td><em>Toggle between night and day mode from the header.</em></td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20233141.png" alt="Projects" /><br />
+      <sub><b>Projects</b> — EasyApply, a browser extension that saves job applications to your browser with no server involved.</sub>
+    </td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20233230.png" alt="Experience" /><br />
+      <sub><b>Experience</b> — the career timeline rendered as a loss-surface landscape. Scroll to move through each milestone.</sub>
+    </td>
+    <td align="center">
+      <img src="readme-images/Screenshot%202026-12-04%20233255.png" alt="Skills" /><br />
+      <sub><b>Skills</b> — an interactive 3D sphere of tools and technologies. Tap a group label to highlight it.</sub>
+    </td>
   </tr>
 </table>
 
