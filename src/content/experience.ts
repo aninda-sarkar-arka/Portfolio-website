@@ -9,9 +9,9 @@ export const milestones = [
   },
   {
     when: '2022 onward',
-    title: 'Math Olympiad and robotics',
+    title: 'Robotics Club',
     role: 'Event organiser',
-    text: 'Core organiser of an annual inter-school Math Olympiad, and three years on the BRAC University Robotics Club event team.',
+    text: 'Three years on the BRAC University Robotics Club event team, running competitions and workshops.',
   },
   {
     when: 'February 2026',
