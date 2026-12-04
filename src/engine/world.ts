@@ -96,7 +96,7 @@ export class World {
   private height = 1
   private dpr = 1
   private mouse = new THREE.Vector2()
-  private spin = 0.15
+  private spin = 0.05
   private spinVel = 0
   private touchMode: 'undecided' | 'scroll' | 'interact' = 'undecided'
   private down: Press | null = null
@@ -190,7 +190,7 @@ export class World {
     LAYERS.forEach((l, k) => {
       const el = this.label(
         this.overview.net.object,
-        () => this.overview.tag(k, true),
+        () => this.overview.tag(k, k % 2 === 1),
         l.name,
         'tag-column',
         () => wholeness(this.u) ** 8 * smooth(1.2, 2.2, this.time),
