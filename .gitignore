@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 .claude/
+CLAUDE.md
+DESIGN.md
+docs/
+screenshots/
