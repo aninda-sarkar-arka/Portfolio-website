@@ -975,7 +975,7 @@ export class World {
         sub: this.sub[i],
         near: 1 - smooth(0.08, 0.34, away),
         portrait: this.compact(i),
-        spin: away < 0.6 ? this.spin : 0,
+        spin: 0,
         width: this.width,
         height: this.height,
       })
