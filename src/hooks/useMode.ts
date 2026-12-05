@@ -6,6 +6,7 @@ const STORAGE_KEY = 'arka-mode'
 
 const savedMode = (): Mode => {
   try {
+    if (window.matchMedia('(max-width: 768px)').matches) return 'day'
     const saved = localStorage.getItem(STORAGE_KEY)
     return saved === 'night' ? 'night' : 'day'
   } catch {
