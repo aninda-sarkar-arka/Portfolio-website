@@ -101,10 +101,10 @@ export function trainingStage(
     group,
     net: () => net,
     wholeBesideCard: true,
-    box: (portrait) => (portrait ? [34, 30] : [74, 42]),
-    // On a phone the camera follows the ball down the slope
+    box: (portrait) => (portrait ? [34, 30] : [52, 34]),
+    // Camera follows the ball down the slope on all screen sizes
     aim: (portrait) => ({
-      target: V(portrait ? ball.position.x * 0.75 : 0, portrait ? ball.position.y * 0.35 : 0, 0),
+      target: V(ball.position.x * (portrait ? 0.75 : 0.55), ball.position.y * (portrait ? 0.35 : 0.28), 0),
       dir: V(0.06, 0.6, 1).normalize(),
     }),
     update: (f) => {
