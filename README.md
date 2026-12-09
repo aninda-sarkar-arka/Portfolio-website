@@ -4,6 +4,8 @@ A personal portfolio told as a scroll journey through a neural network. Each sec
 
 Built with React, TypeScript, Three.js and Vite. Ships as a single self-contained HTML file.
 
+![Portfolio walkthrough](readme-images/Portfolio_giff.gif)
+
 ## Tech stack
 
 | Layer | Technology                                                         |
