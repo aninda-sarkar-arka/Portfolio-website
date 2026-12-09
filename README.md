@@ -4,10 +4,6 @@ A personal portfolio told as a scroll journey through a neural network. Each sec
 
 Built with React, TypeScript, Three.js and Vite. Ships as a single self-contained HTML file.
 
-![Portfolio walkthrough](readme-images/Portfolio_giff.gif)
-
----
-
 ## Tech stack
 
 | Layer | Technology                                                         |
@@ -107,13 +103,9 @@ src/
 └── assets/fonts/     Font files and licences
 ```
 
-Full code map: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-Design principles: [docs/DESIGN.md](docs/DESIGN.md)
-
 ---
 
 ## Credits
 
 - [Three.js](https://threejs.org), [React](https://react.dev), [Phosphor Icons](https://phosphoricons.com): MIT licence
 - Sora, Instrument Sans, IBM Plex Mono: SIL Open Font License 1.1 (licence texts in `src/assets/fonts/`)
-- Design skills used during development: [docs/SKILLS.md](docs/SKILLS.md)
