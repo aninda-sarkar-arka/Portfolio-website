@@ -1,4 +1,4 @@
-# Arka's Neural Portfolio
+# Arka's Portfolio
 
 A personal portfolio told as a scroll journey through a neural network. Each section is a layer of the network: scroll forward to go deeper, scroll past the last layer and the camera zooms back out to the start.
 
