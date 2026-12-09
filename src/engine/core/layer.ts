@@ -215,7 +215,7 @@ export class NeuralLayer {
         ...shared,
         uBase: { value: COLORS.fiber },
         // Thin lines need more weight on a light ground
-        uBaseAlpha: { value: isDay() ? Math.min(1, alpha * 1.7) : alpha },
+        uBaseAlpha: { value: isDay() ? Math.min(1, alpha * 1.7) : alpha * 2.0 },
         uBackDim: { value: opts.backDim ?? 0 },
         uFade: { value: new THREE.Vector4(...(opts.fade ?? [3, 16, 110, 230])) },
         uOpacity: { value: 1 },

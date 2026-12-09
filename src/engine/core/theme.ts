@@ -10,7 +10,7 @@ const HEX = {
     pale: '#d3d8e2',
     signal: '#ffae4d',
     synapse: '#67c4bb',
-    fiber: '#3d5579',
+    fiber: '#6080b0',
     back: '#55d6c6',
     hot: '#fff7e6',
   },
