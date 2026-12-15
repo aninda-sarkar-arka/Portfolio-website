@@ -47,8 +47,8 @@ export const projects = [
     text: 'A prototype for renting in Dhaka. Landlords say who they will rent to, and students, bachelors and families see only homes that will take them.',
     role: 'Found the problem, shaped the concept and built the prototype in Lovable',
     stack: ['Lovable', 'Rental search'],
-    link: '',
-    linkLabel: '',
+    link: 'https://github.com/aninda-sarkar-arka/flatfinder-hub',
+    linkLabel: 'GitHub',
     why: 'When I hunted for a flat in Dhaka as a bachelor, many landlords would not rent to people like me, and I found no tool built for it. So I designed one.',
   },
 ]
