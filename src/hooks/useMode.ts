@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { Mode } from '../engine/core/theme'
 
-const STORAGE_KEY = 'arka-mode'
+const STORAGE_KEY = 'arka-mode-v2'
 
 const savedMode = (): Mode => {
   try {
