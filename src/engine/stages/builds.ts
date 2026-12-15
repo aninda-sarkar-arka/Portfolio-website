@@ -119,6 +119,66 @@ const PROJECTS: Project[] = [
       [[0, -15.6, 1], 'your tracker'],
     ],
   },
+  // LinkedIn Lead Automation: profile → 7 agents write and check → note sent
+  {
+    draw: (d) => {
+      // LinkedIn profile page (behind)
+      d.rect(-5, 2, -3, 20, 17, 'f')
+      for (const x of [-13.4, -11.9, -10.4]) d.arc(x, 10.1, -3, 0.4, 'f', 0, Math.PI * 2, 8)
+      d.line([-8.4, 10.1, -3], [4.4, 10.1, -3], 'f')
+      d.line([-15, 8.0, -3], [5, 8.0, -3], 'f')
+      // LinkedIn 'in' logo in page header
+      d.rect(-14, 7.5, -3, 1.6, 1.6, 's')
+      d.arc(-14.55, 7.95, -3, 0.1, 'm', 0, Math.PI * 2, 6)
+      d.line([-14.55, 6.95, -3], [-14.55, 7.8, -3], 'm')
+      d.line([-14.25, 6.95, -3], [-14.25, 7.6, -3], 'm')
+      d.arc(-14.0, 7.6, -3, 0.25, 'm', Math.PI, 0, 8)
+      d.line([-13.75, 6.95, -3], [-13.75, 7.6, -3], 'm')
+      // Person photo
+      d.arc(-10.2, 5.4, -3, 2.4, 'm', 0, Math.PI * 2, 14)
+      d.arc(-10.2, 1.8, -3, 4.0, 'm', 0, Math.PI, 10)
+      // Name in teal — genuine connection point the AI found
+      d.line([-5.5, 7.0, -3], [4.0, 7.0, -3], 's')
+      d.line([-5.5, 5.6, -3], [2.5, 5.6, -3], 'f')
+      d.line([-5.5, 4.2, -3], [1.0, 4.2, -3], 'f')
+      d.line([-14.5, 1.6, -3], [4.4, 1.6, -3], 'f')
+      // Second teal highlight — another insight pulled from the profile
+      d.line([-14.5, 0.2, -3], [4.4, 0.2, -3], 's')
+      d.line([-14.5, -1.2, -3], [2.8, -1.2, -3], 'f')
+      d.line([-14.5, -2.6, -3], [4.4, -2.6, -3], 'f')
+      d.line([-14.5, -4.0, -3], [1.4, -4.0, -3], 'f')
+      // "Add a note" connection request dialog (front)
+      d.rect(8, 1.5, 3, 11, 9, 'a')
+      d.line([2.5, 5.0, 3], [13.5, 5.0, 3], 'a')
+      d.line([3.4, 3.8, 3], [12.6, 3.8, 3], 'm')
+      d.line([3.4, 2.5, 3], [11.4, 2.5, 3], 'm')
+      d.line([3.4, 1.2, 3], [9.8, 1.2, 3], 'm')
+      // Send button — only appears once the quality score passes
+      d.rect(8, -1.8, 3, 7, 1.4, 'a')
+      // 7-agent pipeline strip (below the cards, left to right)
+      const nodes: Array<[P, Tint]> = [
+        [[-10, -8, -2], 'f'],
+        [[-6.5, -8, -1.5], 'f'],
+        [[-3, -8, -1], 's'],
+        [[0, -8, -0.5], 's'],
+        [[3.5, -8, 0], 's'],
+        [[7, -8, 0.5], 'a'],
+        [[10.5, -8, 1], 'a'],
+      ]
+      nodes.forEach(([p, c]) => d.arc(p[0], p[1], p[2], 0.5, c, 0, Math.PI * 2, 8))
+      for (let i = 0; i < nodes.length - 1; i++) d.line(nodes[i][0], nodes[i + 1][0], 'q')
+      // Quality rewrite loop: judge (node 6) back to writer (node 5)
+      d.curve([7, -8, 0.5], [5.25, -10, 0.3], [3.5, -10, 0], [3.5, -8, 0], 's', 10)
+      // Profile → pipeline, pipeline → dialog send button
+      d.curve([-5, -6.5, -3], [-7.5, -7.5, -2.5], [-10, -8, -2], [-10, -8, -2], 'q', 8)
+      d.curve([10.5, -8, 1], [10.5, -5.5, 1.5], [9, -3, 2.5], [8, -1.8, 3], 'a', 10)
+    },
+    notes: [
+      [[-5, 12.5, -3], 'prospect profile'],
+      [[8, 7.5, 3], 'adds a note'],
+      [[0, -10.5, -0.5], 'quality-checked and sent'],
+    ],
+  },
   // Sheba: customers and trades, matched, talking
   {
     draw: (d) => {

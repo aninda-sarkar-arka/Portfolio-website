@@ -12,6 +12,16 @@ export const projects = [
     why: 'After graduating I could not keep track of my own job applications, and the tools I found keep your CV and history on their servers. So I built one that keeps everything in my browser.',
   },
   {
+    name: 'LinkedIn Lead Automation',
+    kind: 'AI automation pipeline',
+    text: 'A seven-phase multi-agent pipeline. It reads a LinkedIn profile, finds genuine common ground, writes a message under 300 characters, scores it out of ten and rewrites up to three times if it fails.',
+    role: 'Conceived and built independently',
+    stack: ['Python', 'Playwright', 'Gemini', 'Pydantic', 'Multi-agent'],
+    link: 'https://github.com/aninda-sarkar-arka/Linkedin-Lead-Automation',
+    linkLabel: 'View code',
+    why: 'Most outreach tools send the same template to everyone. I wanted something that actually reads the profile, finds real common ground, and writes something worth receiving.',
+  },
+  {
     name: 'Sheba',
     kind: 'Service marketplace',
     text: 'Connects customers with local plumbers, electricians and cooks, matched by category and distance. Separate dashboards, and chat to negotiate the price.',
